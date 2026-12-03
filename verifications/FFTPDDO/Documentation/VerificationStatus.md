@@ -12,9 +12,10 @@
   4. 断键低秩分解、Sherman-Morrison 秩 1 与 Woodbury 秩 `k` 矩阵逆恒等式、受损形状矩阵逆证书构造。
   5. 平面波特征函数定理、傅里叶符号零点任意阶导数与 `σ_p(k) = (ik)^p + O(k^m)` Taylor 阶数一致性、一致谱界、偶/奇对称性（纯实/纯虚符号）。
   6. 离散 `ℓ^∞` 算子界、中心差分显式时间步 von Neumann CFL 条件、断键与边界截断下的 Loewner 单调性、强制性逆矩阵范数上界。
-  7. 非均匀粒子 NUFFT-PDDO（`NUFFT.lean`）：等效粒子核、摄动误差恒等式、一阶 `O(hS + hT)` 与二阶 `O((hS + hT)²)` 误差界、零半径精确性、NUFFT 形状矩阵强制性保持（11 项定理，同样仅依赖标准公理）。
+  7. 二维 `ZMod nx × ZMod ny` / 三维 `ZMod nx × ZMod ny × ZMod nz` 张量积 DFT 行列可分离分解、反演、圆周卷积定理与 FFT-PDDO 零误差等价（`TensorFFT.lean`）。
+  8. 非均匀粒子 NUFFT-PDDO（`NUFFT.lean`）：等效粒子核、摄动误差恒等式、一阶 `O(hS + hT)` 与二阶 `O((hS + hT)²)` 误差界、零半径精确性、NUFFT 形状矩阵强制性保持（11 项定理，同样仅依赖标准公理）。
 
 ## 后续扩展方向
 
 - 连续 horizon Bochner 积分框架下的 `δ`-收敛定理。
-- 二维/三维张量积 DFT 与数值算例对标。
+- 二维/三维张量积 FFT-PDDO 的数值算例对标。
