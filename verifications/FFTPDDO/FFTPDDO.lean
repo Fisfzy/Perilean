@@ -6,6 +6,7 @@ import PeriLean.FFTPDDO.Symbol
 import PeriLean.FFTPDDO.Stability
 import PeriLean.FFTPDDO.PDE
 import PeriLean.FFTPDDO.TensorFFT
+import PeriLean.FFTPDDO.Convergence
 
 /-!
 # FFT-PDDO (Fast Fourier Transform Peridynamic Differential Operator)
@@ -29,4 +30,7 @@ The entry point for the FFT-PDDO formal verification package:
 - `PeriLean.FFTPDDO.TensorFFT`: 2D (`ZMod nx × ZMod ny`) and 3D (`ZMod nx × ZMod ny × ZMod nz`)
   tensor-product DFT/IDFT separability, inversion, circular convolution, exact FFT-PDDO and
   linear PDE equivalence, and multivariate monomial multi-index kernel reduction.
+- `PeriLean.FFTPDDO.Convergence`: Lax-type "consistency + stability ⇒ convergence" theorems with
+  explicit `(δ, Δx)` error bounds for stationary BVPs, explicit Euler and implicit θ-method
+  time marching, for both direct-sum PDDO and FFT-PDDO.
 -/

@@ -92,3 +92,25 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.gridExplicitEulerTraj_fft_eq_direct
 #print axioms PeriLean.FFTPDDO.gridCentralDiffTraj_fft_eq_direct
 #print axioms PeriLean.FFTPDDO.gridThetaStep_fft_iff_direct
+
+-- Consistency + Stability => Convergence
+#print axioms PeriLean.FFTPDDO.pddoOperator_consistency
+#print axioms PeriLean.FFTPDDO.pddoOperator_consistency_horizon
+#print axioms PeriLean.FFTPDDO.pddoOperator_consistency_rate
+#print axioms PeriLean.FFTPDDO.pddoOperator_consistency_grid_rate
+#print axioms PeriLean.FFTPDDO.stationaryBVP_error_le
+#print axioms PeriLean.FFTPDDO.stationaryBVP_error_rate
+#print axioms PeriLean.FFTPDDO.stationaryBVP_converges
+#print axioms PeriLean.FFTPDDO.stationaryBVP_fft_error_rate
+#print axioms PeriLean.FFTPDDO.stationaryBVP_fft_converges
+#print axioms PeriLean.FFTPDDO.discrete_gronwall_sup
+#print axioms PeriLean.FFTPDDO.discrete_gronwall_sup_exp
+#print axioms PeriLean.FFTPDDO.explicitEuler_stable_of_pdNorm
+#print axioms PeriLean.FFTPDDO.explicitEuler_error_le
+#print axioms PeriLean.FFTPDDO.explicitEuler_error_rate
+#print axioms PeriLean.FFTPDDO.explicitEuler_fft_error_rate
+#print axioms PeriLean.FFTPDDO.explicitEuler_fft_converges
+#print axioms PeriLean.FFTPDDO.thetaMethod_error_le
+#print axioms PeriLean.FFTPDDO.thetaMethod_error_rate
+#print axioms PeriLean.FFTPDDO.thetaMethod_fft_error_rate
+#print axioms PeriLean.FFTPDDO.thetaMethod_fft_converges
