@@ -8,9 +8,10 @@
 4. **断键低秩更新层（`BrokenBonds.lean`）**：用 `damagedSystem` 描述断键集合 `B_i`，证明形状矩阵的秩 `k` 减法分解与矩向量的稀疏修正，形式化不要求 `C` 可逆的 Woodbury 矩阵恒等式与 Sherman-Morrison 秩 1 特化，并直接构造受损形状矩阵的 `ShapeMatrixCertificate`。
 5. **傅里叶符号与色散层（`Symbol.lean`）**：对一维系统定义复化算子与傅里叶符号 `σ_b(k)`，证明平面波 `e^{ikx}` 是精确特征函数，证明在单项式基下 `σ_b^{(r)}(0) = i^r b_r`（对 `b_r = p! δ_{p,r}` 即 `σ_p(k) = (ik)^p + O(k^m)`），并给出一致谱上界及偶/奇对称 PD 函数对应的纯实（无耗散）/纯虚符号定理。
 6. **稳定性与条件数层（`Stability.lean`）**：建立离散 `ℓ^∞` 算子界、中心差分显式时间步 von Neumann 稳定性条件 `Δt² c² (-σ₂(k)) ≤ 4` 及其由 `∑_j |g²(ξ_{ij})| V_j` 控制的一波数无关充分上界，证明断键与边界截断下形状矩阵的 Loewner 单调下降以及强制性下的逆矩阵范数上界。
+7. **张量积多维 FFT 层（`TensorFFT.lean`）**：在任意有限交换群上抽象 `DFTPairing`（乘法性、对称、酉性与单位根正交性），一次性证明反演、圆周卷积、实核反射共轭与 FFT-PDDO 零误差等价；`zmodPairing` 复用一维 `dftKernel`，`prodPairing` 给出张量积及行列可分离分解，从而得到以迭代一维 `dft`/`idft` 定义的 `dft2`/`dft3` 上的二维/三维等价定理，并给出多元单项式基的多重指标核归约与二维/三维 PDE 等价。
 
 ## 设计边界
 
 - 本包聚焦有限离散代数、离散傅里叶变换、矩阵低秩更新、一维傅里叶符号与显式时间步稳定性。
 - 与文献 FC-RKPM（Jafarzadeh & Hillman 2025）共享的 `χ`-掩码卷积因式分解在 `Convolution.lean` / `FFT.lean` 中完成；PDDO 特有的强形式高阶导数、断键 Woodbury 更新与傅里叶符号色散分析在 `BrokenBonds.lean` / `Symbol.lean` / `Stability.lean` 中独立形式化。
-- 连续 Bochner 积分、NUFFT 误差界、高维张量积 FFT 与浮点求解器验证属于后续模块。
+- 连续 Bochner 积分、NUFFT 误差界与浮点求解器验证属于后续模块。
