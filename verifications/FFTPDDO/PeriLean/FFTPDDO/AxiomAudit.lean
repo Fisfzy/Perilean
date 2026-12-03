@@ -92,3 +92,16 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.gridExplicitEulerTraj_fft_eq_direct
 #print axioms PeriLean.FFTPDDO.gridCentralDiffTraj_fft_eq_direct
 #print axioms PeriLean.FFTPDDO.gridThetaStep_fft_iff_direct
+
+-- Non-Uniform FFT-PDDO (NUFFT) Error Bounds
+#print axioms PeriLean.FFTPDDO.nufftCorr_eq_effectiveKernel
+#print axioms PeriLean.FFTPDDO.nufftCorr_fft_eq
+#print axioms PeriLean.FFTPDDO.perturbed_pddo_error_identity
+#print axioms PeriLean.FFTPDDO.perturbed_pddo_error_bound
+#print axioms PeriLean.FFTPDDO.effectiveKernel_lipschitz_error
+#print axioms PeriLean.FFTPDDO.nufft_pddo_error_bound
+#print axioms PeriLean.FFTPDDO.nufft_pddo_exact_of_zero_radius
+#print axioms PeriLean.FFTPDDO.effectiveKernel_quadratic_error
+#print axioms PeriLean.FFTPDDO.nufft_pddo_quadratic_error_bound
+#print axioms PeriLean.FFTPDDO.nufft_shapeMatrix_coercive
+#print axioms PeriLean.FFTPDDO.nufft_shapeMatrix_coercive_of_lipschitz

@@ -6,6 +6,7 @@ import PeriLean.FFTPDDO.Symbol
 import PeriLean.FFTPDDO.Stability
 import PeriLean.FFTPDDO.PDE
 import PeriLean.FFTPDDO.TensorFFT
+import PeriLean.FFTPDDO.NUFFT
 
 /-!
 # FFT-PDDO (Fast Fourier Transform Peridynamic Differential Operator)
@@ -29,4 +30,7 @@ The entry point for the FFT-PDDO formal verification package:
 - `PeriLean.FFTPDDO.TensorFFT`: 2D (`ZMod nx × ZMod ny`) and 3D (`ZMod nx × ZMod ny × ZMod nz`)
   tensor-product DFT/IDFT separability, inversion, circular convolution, exact FFT-PDDO and
   linear PDE equivalence, and multivariate monomial multi-index kernel reduction.
+- `PeriLean.FFTPDDO.NUFFT`: Non-uniform particles spread/interpolated to the background grid:
+  effective-kernel identity, perturbation error identity, first-order `O(hS + hT)` and
+  second-order `O((hS + hT)²)` NUFFT-PDDO error bounds, and coercivity preservation.
 -/
