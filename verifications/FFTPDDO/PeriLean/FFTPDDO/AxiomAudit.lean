@@ -65,6 +65,34 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.centralDiffTraj_fft_eq_direct
 #print axioms PeriLean.FFTPDDO.thetaStep_fft_iff_direct
 
+-- 2D/3D Tensor-Product DFT & FFT-PDDO Equivalence
+#print axioms PeriLean.FFTPDDO.idftG_dftG
+#print axioms PeriLean.FFTPDDO.dftG_idftG
+#print axioms PeriLean.FFTPDDO.dftG_convG
+#print axioms PeriLean.FFTPDDO.dftG_reflect_real
+#print axioms PeriLean.FFTPDDO.prodPairing_dftG
+#print axioms PeriLean.FFTPDDO.prodPairing_idftG
+#print axioms PeriLean.FFTPDDO.idft2_dft2
+#print axioms PeriLean.FFTPDDO.dft2_idft2
+#print axioms PeriLean.FFTPDDO.dft2_swap_order
+#print axioms PeriLean.FFTPDDO.dft2_convG
+#print axioms PeriLean.FFTPDDO.fft2_momentVector_eq
+#print axioms PeriLean.FFTPDDO.fft2_shapeMatrix_eq
+#print axioms PeriLean.FFTPDDO.fft2_pddo_exact_equivalence
+#print axioms PeriLean.FFTPDDO.idft3_dft3
+#print axioms PeriLean.FFTPDDO.dft3_idft3
+#print axioms PeriLean.FFTPDDO.dft3_convG
+#print axioms PeriLean.FFTPDDO.fft3_momentVector_eq
+#print axioms PeriLean.FFTPDDO.fft3_shapeMatrix_eq
+#print axioms PeriLean.FFTPDDO.fft3_pddo_exact_equivalence
+#print axioms PeriLean.FFTPDDO.multiMonomial_shapeMatrix_eq_conv
+#print axioms PeriLean.FFTPDDO.linearPDE2_fft_eq_direct
+#print axioms PeriLean.FFTPDDO.linearPDE3_fft_eq_direct
+#print axioms PeriLean.FFTPDDO.gridStationaryPDE_fft_iff_direct
+#print axioms PeriLean.FFTPDDO.gridExplicitEulerTraj_fft_eq_direct
+#print axioms PeriLean.FFTPDDO.gridCentralDiffTraj_fft_eq_direct
+#print axioms PeriLean.FFTPDDO.gridThetaStep_fft_iff_direct
+
 -- Consistency + Stability => Convergence
 #print axioms PeriLean.FFTPDDO.pddoOperator_consistency
 #print axioms PeriLean.FFTPDDO.pddoOperator_consistency_horizon
