@@ -56,3 +56,11 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.damaged_shapeMatrix_quadForm_le
 #print axioms PeriLean.FFTPDDO.truncated_shapeMatrix_quadForm_le
 #print axioms PeriLean.FFTPDDO.shapeMatrix_inv_sq_norm_le
+
+-- Arbitrary-Order PDE Equivalence
+#print axioms PeriLean.FFTPDDO.fftPddoOperator_eq_direct
+#print axioms PeriLean.FFTPDDO.linearPDE_fft_eq_direct
+#print axioms PeriLean.FFTPDDO.stationaryPDE_fft_iff_direct
+#print axioms PeriLean.FFTPDDO.explicitEulerTraj_fft_eq_direct
+#print axioms PeriLean.FFTPDDO.centralDiffTraj_fft_eq_direct
+#print axioms PeriLean.FFTPDDO.thetaStep_fft_iff_direct

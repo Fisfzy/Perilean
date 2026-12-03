@@ -41,5 +41,11 @@
 | T04 | `Stability` | 断键下形状矩阵 Loewner 单调性 | `damaged_shapeMatrix_quadForm_le` | 已证明 |
 | T05 | `Stability` | 边界截断下形状矩阵 Loewner 单调性 | `truncated_shapeMatrix_quadForm_le` | 已证明 |
 | T06 | `Stability` | 形状矩阵强制性下的逆矩阵范数上界 | `shapeMatrix_inv_sq_norm_le` | 已证明 |
+| P01 | `PDE` | 实值 FFT-PDDO 算子等于直接求和 PDDO | `fftPddoOperator_eq_direct` | 已证明 |
+| P02 | `PDE` | 任意阶线性 PDE 空间算子等价 | `linearPDE_fft_eq_direct` | 已证明 |
+| P03 | `PDE` | 定常边值问题（含任意阶边界条件）解集等价 | `stationaryPDE_fft_iff_direct` | 已证明 |
+| P04 | `PDE` | 显式 1 步前向欧拉时间推进全轨迹一致 | `explicitEulerTraj_fft_eq_direct` | 已证明 |
+| P05 | `PDE` | 显式 2 步中心差分时间推进全轨迹一致 | `centralDiffTraj_fft_eq_direct` | 已证明 |
+| P06 | `PDE` | 隐式 `θ`-格式单步方程等价 | `thetaStep_fft_iff_direct` | 已证明 |
 | E01 | 后续 | 非均匀粒子云 NUFFT 误差界 | `nufft_pddo_error_bound` | 后续 |
 | E02 | 后续 | 连续 horizon Bochner 积分与 `δ → 0` 收敛 | `continuum_pddo_delta_convergence` | 后续 |

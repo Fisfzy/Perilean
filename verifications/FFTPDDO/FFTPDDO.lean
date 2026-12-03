@@ -4,6 +4,7 @@ import PeriLean.FFTPDDO.FFT
 import PeriLean.FFTPDDO.BrokenBonds
 import PeriLean.FFTPDDO.Symbol
 import PeriLean.FFTPDDO.Stability
+import PeriLean.FFTPDDO.PDE
 
 /-!
 # FFT-PDDO (Fast Fourier Transform Peridynamic Differential Operator)
@@ -21,4 +22,7 @@ The entry point for the FFT-PDDO formal verification package:
   `σ_p(k) = (ik)^p + O(k^m)`, uniform spectral bound, and even/odd parity laws.
 - `PeriLean.FFTPDDO.Stability`: Discrete `ℓ^∞` bound, central-difference von Neumann CFL
   criterion, Loewner monotonicity under truncation/bond breaking, and coercivity bound.
+- `PeriLean.FFTPDDO.PDE`: Exact equivalence between FFT-PDDO and direct-sum PDDO for
+  arbitrary-order linear PDE operators, stationary BVPs with BCs, explicit 1-step/2-step
+  time-marching trajectories, and implicit θ-method steps.
 -/

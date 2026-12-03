@@ -19,5 +19,7 @@ lake env lean PeriLean/FFTPDDO/AxiomAudit.lean
 - `PeriLean.FFTPDDO.BrokenBonds`：断键后的形状矩阵与矩向量分解、单键 Sherman-Morrison 秩 1 求逆、多键 Woodbury 秩 `k` 矩阵恒等式，以及由未损证书直接构造受损形状矩阵逆证书。
 - `PeriLean.FFTPDDO.Symbol`：平面波特征函数定理、傅里叶符号 `σ_b(k)` 在 `k = 0` 处的任意阶导数与 Taylor 阶数一致性（`σ_p(k) = (ik)^p + O(k^m)`）、一致谱界与奇偶对称性（纯实/纯虚符号）。
 - `PeriLean.FFTPDDO.Stability`：离散 `ℓ^∞` 算子界、中心差分显式时间步 von Neumann 稳定性充要与充分条件、断键与边界截断下形状矩阵的 Loewner 单调性以及强制性逆矩阵稳定性上界。
+- `PeriLean.FFTPDDO.PDE`：任意阶线性 PDE 空间算子、带任意阶 PDDO 边界条件的定常边值问题、显式 1 步/2 步时间推进轨迹以及隐式 `θ`-格式下 FFT-PDDO 与原直接求和 PDDO 的严格等价定理。
+- `scripts/verify_pde_equivalence.py`：1D 二阶 BVP、1D 四阶 Euler-Bernoulli 梁 PDE、1D 波动方程 200 步显式推进、2D L 形区域 `χ`-掩码 Poisson PDE 与断键 Woodbury 更新的数值对照验证脚本。
 
 非均匀节点 NUFFT 误差界、连续 horizon Bochner 积分极限、浮点 FFT 舍入误差和二维/三维张量积 FFT 属于后续扩展模块。

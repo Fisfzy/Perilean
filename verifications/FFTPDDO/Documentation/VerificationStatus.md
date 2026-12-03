@@ -2,9 +2,9 @@
 
 ## 当前已完成的形式化证明
 
-`verifications/FFTPDDO` 已在 Lean 4.36.0 + Mathlib v4.36.0 下完成 6 个核心模块的形式化验证，全部通过 `lake build` 构建和 `PeriLean/FFTPDDO/AxiomAudit.lean` 公理审计：
+`verifications/FFTPDDO` 已在 Lean 4.36.0 + Mathlib v4.36.0 下完成 7 个核心模块的形式化验证，全部通过 `lake build` 构建和 `PeriLean/FFTPDDO/AxiomAudit.lean` 公理审计：
 
-- 39 项核心定理与构造全部仅依赖 Lean 标准公理 `[propext, Classical.choice, Quot.sound]`，无任何 `sorry`、`admit` 或自定义公理。
+- 45 项核心定理与构造全部仅依赖 Lean 标准公理 `[propext, Classical.choice, Quot.sound]`，无任何 `sorry`、`admit` 或自定义公理。
 - 覆盖范围包括：
   1. PDDO 核心正交性条件、形状矩阵对称半正定性、矩向量因式分解 `D^b f(x_i) = bᵀ A_i⁻¹ m_i`、多项式精确重构。
   2. 截断边界族与域指示函数 `χ` 全局卷积的严格等价性，以及一维单项式基的 Hankel 归约。
