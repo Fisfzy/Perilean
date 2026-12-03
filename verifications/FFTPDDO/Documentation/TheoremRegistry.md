@@ -1,0 +1,51 @@
+# FFT-PDDO 定理注册表
+
+状态含义：`已证明` 表示已有 Lean 4 声明与证明，通过 `lake build` 构建与 `AxiomAudit.lean` 审计（无 `sorry` 与自定义公理）；`后续` 表示后续扩展目标。
+
+| 编号 | 模块 | 内容 | Lean 名称 | 状态 |
+| --- | --- | --- | --- | --- |
+| B01 | `Basic` | 形状矩阵对称 `A_iᵀ = A_i` | `shapeMatrix_symmetric` | 已证明 |
+| B02 | `Basic` | 非负权重下形状矩阵半正定 | `shapeMatrix_quadForm_nonneg` | 已证明 |
+| B03 | `Basic` | 形状矩阵逆矩阵对称 `(A_i⁻¹)ᵀ = A_i⁻¹` | `ShapeMatrixCertificate.invMatrix_symmetric` | 已证明 |
+| B04 | `Basic` | PD 函数正交性条件 `∑ P_r g^b V_j = b_r` | `pdFunction_orthogonality` | 已证明 |
+| B05 | `Basic` | 矩向量因式分解 `D^b f(x_i) = bᵀ A_i⁻¹ m_i` | `pddoOperator_eq_moment_form` | 已证明 |
+| B06 | `Basic` | 多项式基线性组合精确重构 | `pddoOperator_reproduces_basis` | 已证明 |
+| C01 | `Convolution` | 离散相关等于反射核卷积 | `discreteCorr_eq_conv_reflect` | 已证明 |
+| C02 | `Convolution` | 截断边界族求和等于域指示函数全局网格求和 | `truncated_family_sum_eq_full_grid` | 已证明 |
+| C03 | `Convolution` | 矩向量卷积恒等式 `m_i(q) = (K_q^~ * (χf))_i` | `grid_momentVector_eq_conv` | 已证明 |
+| C04 | `Convolution` | 形状矩阵卷积恒等式 `A_i(q,r) = (K_{q,r}^~ * χ)_i` | `grid_shapeMatrix_eq_conv` | 已证明 |
+| C05 | `Convolution` | 一维单项式基 Hankel 核归约（`m² → 2m - 1`） | `monomial_shapeMatrix_hankel` | 已证明 |
+| C06 | `Convolution` | 截断族卷积形式 PDDO 等价 | `grid_pddoOperator_eq_conv_form` | 已证明 |
+| F01 | `FFT` | 1D DFT/IDFT 反演定理 | `idft_dft` | 已证明 |
+| F02 | `FFT` | 圆周卷积定理 `ℱ(K * g) = ℱ(K) · ℱ(g)` | `dft_convC` | 已证明 |
+| F03 | `FFT` | 实核反射 DFT 等于复共轭 | `dft_reflect_real` | 已证明 |
+| F04 | `FFT` | 矩向量精确 FFT 公式 | `fft_momentVector_eq` | 已证明 |
+| F05 | `FFT` | 形状矩阵精确 FFT 公式 | `fft_shapeMatrix_eq` | 已证明 |
+| F06 | `FFT` | FFT-PDDO 与直接求和 PDDO 零误差等价 | `fft_pddo_exact_equivalence` | 已证明 |
+| W01 | `BrokenBonds` | 断键形状矩阵减法分解 | `damaged_shapeMatrix_eq_sub` | 已证明 |
+| W02 | `BrokenBonds` | 断键矩向量稀疏修正 | `damaged_momentVector_eq_sub` | 已证明 |
+| W03 | `BrokenBonds` | Woodbury 秩 `k` 右逆恒等式 | `woodbury_right_inv` | 已证明 |
+| W04 | `BrokenBonds` | Woodbury 秩 `k` 左逆恒等式 | `woodbury_left_inv` | 已证明 |
+| W05 | `BrokenBonds` | Sherman-Morrison 秩 1 左右逆恒等式 | `sherman_morrison_right_inv`, `sherman_morrison_left_inv` | 已证明 |
+| W06 | `BrokenBonds` | 断键形状矩阵 `A_i + U C Uᵀ` 形式 | `damaged_shapeMatrix_eq_woodbury_form` | 已证明 |
+| W07 | `BrokenBonds` | 受损形状矩阵逆证书构造 | `damagedShapeMatrixCertificate` | 已证明 |
+| S01 | `Symbol` | 平面波精确特征函数定理 | `pddoOperatorC_planeWave` | 已证明 |
+| S02 | `Symbol` | 单项式基傅里叶符号零点各阶导数 `σ_b^{(r)}(0) = i^r b_r` | `fourierSymbol_iteratedDeriv_zero_monomial` | 已证明 |
+| S03 | `Symbol` | `p` 阶导数符号 Taylor 阶数匹配 `σ_p(k) = (ik)^p + O(k^m)` | `fourierSymbol_taylor_match_p`, `fourierSymbol_taylor_vanish_ne` | 已证明 |
+| S04 | `Symbol` | 傅里叶符号一致模长上界 | `fourierSymbol_norm_le` | 已证明 |
+| S05 | `Symbol` | 偶对称 PD 函数对应纯实符号（无耗散） | `fourierSymbol_im_eq_zero_of_even` | 已证明 |
+| S06 | `Symbol` | 奇对称 PD 函数对应纯虚符号 | `fourierSymbol_re_eq_zero_of_odd` | 已证明 |
+| T01 | `Stability` | 离散 `ℓ^∞` 算子界 | `pddoOperator_abs_le` | 已证明 |
+| T02 | `Stability` | 中心差分 von Neumann CFL 充要条件 | `centralDifference_cfl_iff` | 已证明 |
+| T03 | `Stability` | 由 PD 函数 `ℓ¹` 范数给出的一致充分 CFL 上界 | `centralDifference_cfl_of_pdNorm` | 已证明 |
+| T04 | `Stability` | 断键下形状矩阵 Loewner 单调性 | `damaged_shapeMatrix_quadForm_le` | 已证明 |
+| T05 | `Stability` | 边界截断下形状矩阵 Loewner 单调性 | `truncated_shapeMatrix_quadForm_le` | 已证明 |
+| T06 | `Stability` | 形状矩阵强制性下的逆矩阵范数上界 | `shapeMatrix_inv_sq_norm_le` | 已证明 |
+| P01 | `PDE` | 实值 FFT-PDDO 算子等于直接求和 PDDO | `fftPddoOperator_eq_direct` | 已证明 |
+| P02 | `PDE` | 任意阶线性 PDE 空间算子等价 | `linearPDE_fft_eq_direct` | 已证明 |
+| P03 | `PDE` | 定常边值问题（含任意阶边界条件）解集等价 | `stationaryPDE_fft_iff_direct` | 已证明 |
+| P04 | `PDE` | 显式 1 步前向欧拉时间推进全轨迹一致 | `explicitEulerTraj_fft_eq_direct` | 已证明 |
+| P05 | `PDE` | 显式 2 步中心差分时间推进全轨迹一致 | `centralDiffTraj_fft_eq_direct` | 已证明 |
+| P06 | `PDE` | 隐式 `θ`-格式单步方程等价 | `thetaStep_fft_iff_direct` | 已证明 |
+| E01 | 后续 | 非均匀粒子云 NUFFT 误差界 | `nufft_pddo_error_bound` | 后续 |
+| E02 | 后续 | 连续 horizon Bochner 积分与 `δ → 0` 收敛 | `continuum_pddo_delta_convergence` | 后续 |
