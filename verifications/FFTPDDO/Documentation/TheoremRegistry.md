@@ -47,5 +47,9 @@
 | P04 | `PDE` | 显式 1 步前向欧拉时间推进全轨迹一致 | `explicitEulerTraj_fft_eq_direct` | 已证明 |
 | P05 | `PDE` | 显式 2 步中心差分时间推进全轨迹一致 | `centralDiffTraj_fft_eq_direct` | 已证明 |
 | P06 | `PDE` | 隐式 `θ`-格式单步方程等价 | `thetaStep_fft_iff_direct` | 已证明 |
-| E01 | 后续 | 非均匀粒子云 NUFFT 误差界 | `nufft_pddo_error_bound` | 后续 |
+| E01 | `NUFFT` | 非均匀粒子云 NUFFT-PDDO 一阶误差界与零半径精确性 | `nufft_pddo_error_bound`, `nufft_pddo_exact_of_zero_radius` | 已证明 |
+| N01 | `NUFFT` | NUFFT 管线等效粒子核与 `ZMod n` 精确 FFT 表达 | `nufftCorr_eq_effectiveKernel`, `nufftCorr_fft_eq` | 已证明 |
+| N02 | `NUFFT` | 近似形状矩阵与矩向量摄动误差恒等式及上界 | `perturbed_pddo_error_identity`, `perturbed_pddo_error_bound` | 已证明 |
+| N03 | `NUFFT` | 线性精确插值下 NUFFT-PDDO 二阶 `O((hS + hT)²)` 误差界 | `effectiveKernel_quadratic_error`, `nufft_pddo_quadratic_error_bound` | 已证明 |
+| N04 | `NUFFT` | NUFFT 形状矩阵强制性保持下界 | `nufft_shapeMatrix_coercive`, `nufft_shapeMatrix_coercive_of_lipschitz` | 已证明 |
 | E02 | 后续 | 连续 horizon Bochner 积分与 `δ → 0` 收敛 | `continuum_pddo_delta_convergence` | 后续 |
