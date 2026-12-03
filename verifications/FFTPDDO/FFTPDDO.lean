@@ -5,6 +5,7 @@ import PeriLean.FFTPDDO.BrokenBonds
 import PeriLean.FFTPDDO.Symbol
 import PeriLean.FFTPDDO.Stability
 import PeriLean.FFTPDDO.PDE
+import PeriLean.FFTPDDO.Convergence
 
 /-!
 # FFT-PDDO (Fast Fourier Transform Peridynamic Differential Operator)
@@ -25,4 +26,7 @@ The entry point for the FFT-PDDO formal verification package:
 - `PeriLean.FFTPDDO.PDE`: Exact equivalence between FFT-PDDO and direct-sum PDDO for
   arbitrary-order linear PDE operators, stationary BVPs with BCs, explicit 1-step/2-step
   time-marching trajectories, and implicit θ-method steps.
+- `PeriLean.FFTPDDO.Convergence`: Lax-type "consistency + stability ⇒ convergence" theorems with
+  explicit `(δ, Δx)` error bounds for stationary BVPs, explicit Euler and implicit θ-method
+  time marching, for both direct-sum PDDO and FFT-PDDO.
 -/

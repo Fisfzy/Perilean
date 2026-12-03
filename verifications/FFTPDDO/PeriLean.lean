@@ -5,3 +5,4 @@ import PeriLean.FFTPDDO.BrokenBonds
 import PeriLean.FFTPDDO.Symbol
 import PeriLean.FFTPDDO.Stability
 import PeriLean.FFTPDDO.PDE
+import PeriLean.FFTPDDO.Convergence
