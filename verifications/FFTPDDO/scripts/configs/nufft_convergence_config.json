@@ -1,0 +1,62 @@
+{
+  "description": "Configuration backup for Example (1): NUFFT-PDDO convergence verification on 1D and 2D perturbed/nonuniform point clouds, validating Lean theorems in PeriLean/FFTPDDO/NUFFT.lean.",
+  "lean_theorems_verified": [
+    "nufftCorr_eq_effectiveKernel",
+    "nufftCorr_fft_eq",
+    "perturbed_pddo_error_bound",
+    "effectiveKernel_lipschitz_error",
+    "nufft_pddo_error_bound",
+    "nufft_pddo_exact_of_zero_radius",
+    "effectiveKernel_quadratic_error",
+    "nufft_pddo_quadratic_error_bound",
+    "nufft_shapeMatrix_coercive"
+  ],
+  "kernel": {
+    "primary_name": "c2_cubic_bump",
+    "formula": "(1 - (||xi||/delta)^2)^3 for ||xi|| < delta else 0 (globally C^2 compactly supported)",
+    "diagnostic_hard_cutoff_name": "hard_cutoff_gaussian",
+    "diagnostic_hard_cutoff_formula": "exp(-4 * (||xi||/delta)^2) for ||xi|| <= delta else 0"
+  },
+  "case_1d": {
+    "domain": [0.0, 1.0],
+    "N": 65,
+    "order": 2,
+    "delta_factor": 4.01,
+    "perturbation_alpha": 0.30,
+    "seed": 20261207,
+    "volume_rule": "voronoi_1d",
+    "oversampling_factors": [2, 4, 8, 16, 32, 64],
+    "slope_fit_min_oversampling": 4,
+    "test_function": "sin(pi*x) + 0.5*cos(2*pi*x) + x^2",
+    "bvp": {
+      "pde": "-u''(x) + 2*u(x) = (pi^2 + 2)*sin(pi*x)",
+      "exact_solution": "sin(pi*x)",
+      "bc_left": "u(0) = 0",
+      "bc_right": "u'(1) = pi*cos(pi)"
+    }
+  },
+  "case_2d": {
+    "domain": "L-shaped [0,1]^2 \\ (0.5,1]^2",
+    "n_grid": 17,
+    "order": 2,
+    "delta_factor": 3.51,
+    "perturbation_alpha": 0.20,
+    "seed": 20261208,
+    "volume_rule": "dx^2 * (1 + 0.15 * sin(2*pi*x) * cos(2*pi*y))",
+    "oversampling_factors": [2, 4, 6, 8, 12, 16],
+    "slope_fit_min_oversampling": 4,
+    "bvp": {
+      "pde": "-Delta u(x,y) = 2*pi^2*sin(pi*x)*sin(pi*y)",
+      "exact_solution": "sin(pi*x)*sin(pi*y) + x^2 - y^2",
+      "bc": "Dirichlet u = u_exact on boundary",
+      "gmres_rtol": 1e-12,
+      "gmres_restart": 100,
+      "gmres_maxiter": 1000
+    }
+  },
+  "outputs": {
+    "results_json": "scripts/results/nufft_convergence_results.json",
+    "figure_png": "scripts/results/nufft_convergence.png",
+    "figure_pdf": "scripts/results/nufft_convergence.pdf"
+  }
+}
