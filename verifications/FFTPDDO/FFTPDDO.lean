@@ -11,6 +11,7 @@ import PeriLean.FFTPDDO.HighOrderCFL
 import PeriLean.FFTPDDO.Conditioning
 import PeriLean.FFTPDDO.WoodburyPerturbation
 import PeriLean.FFTPDDO.Convergence
+import PeriLean.FFTPDDO.NUFFT
 
 /-!
 # FFT-PDDO (Fast Fourier Transform Peridynamic Differential Operator)
@@ -37,4 +38,7 @@ The entry point for the FFT-PDDO formal verification package:
 - `PeriLean.FFTPDDO.Convergence`: Lax-type "consistency + stability ⇒ convergence" theorems with
   explicit `(δ, Δx)` error bounds for stationary BVPs, explicit Euler and implicit θ-method
   time marching, for both direct-sum PDDO and FFT-PDDO.
+- `PeriLean.FFTPDDO.NUFFT`: Non-uniform particles spread/interpolated to the background grid:
+  effective-kernel identity, perturbation error identity, first-order `O(hS + hT)` and
+  second-order `O((hS + hT)²)` NUFFT-PDDO error bounds, and coercivity preservation.
 -/

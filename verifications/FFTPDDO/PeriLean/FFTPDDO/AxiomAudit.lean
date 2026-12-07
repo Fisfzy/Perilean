@@ -109,7 +109,6 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.gridExplicitEulerTraj_fft_eq_direct
 #print axioms PeriLean.FFTPDDO.gridCentralDiffTraj_fft_eq_direct
 #print axioms PeriLean.FFTPDDO.gridThetaStep_fft_iff_direct
-
 -- Fourth-Order (Beam / Plate) CFL Conditions
 #print axioms PeriLean.FFTPDDO.fourthOrder_cfl_iff
 #print axioms PeriLean.FFTPDDO.leapfrog_charPoly_roots_norm_one
@@ -145,7 +144,6 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.sequential_damagedSystem_shapeMatrix_eq
 #print axioms PeriLean.FFTPDDO.sequential_woodbury_inv_eq_single_shot
 #print axioms PeriLean.FFTPDDO.accumulated_brokenBondEnergy_union_le
-
 -- Consistency + Stability => Convergence
 #print axioms PeriLean.FFTPDDO.pddoOperator_consistency
 #print axioms PeriLean.FFTPDDO.pddoOperator_consistency_horizon
@@ -167,3 +165,16 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.thetaMethod_error_rate
 #print axioms PeriLean.FFTPDDO.thetaMethod_fft_error_rate
 #print axioms PeriLean.FFTPDDO.thetaMethod_fft_converges
+
+-- Non-Uniform FFT-PDDO (NUFFT) Error Bounds
+#print axioms PeriLean.FFTPDDO.nufftCorr_eq_effectiveKernel
+#print axioms PeriLean.FFTPDDO.nufftCorr_fft_eq
+#print axioms PeriLean.FFTPDDO.perturbed_pddo_error_identity
+#print axioms PeriLean.FFTPDDO.perturbed_pddo_error_bound
+#print axioms PeriLean.FFTPDDO.effectiveKernel_lipschitz_error
+#print axioms PeriLean.FFTPDDO.nufft_pddo_error_bound
+#print axioms PeriLean.FFTPDDO.nufft_pddo_exact_of_zero_radius
+#print axioms PeriLean.FFTPDDO.effectiveKernel_quadratic_error
+#print axioms PeriLean.FFTPDDO.nufft_pddo_quadratic_error_bound
+#print axioms PeriLean.FFTPDDO.nufft_shapeMatrix_coercive
+#print axioms PeriLean.FFTPDDO.nufft_shapeMatrix_coercive_of_lipschitz

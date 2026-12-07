@@ -11,3 +11,4 @@ import PeriLean.FFTPDDO.HighOrderCFL
 import PeriLean.FFTPDDO.Conditioning
 import PeriLean.FFTPDDO.WoodburyPerturbation
 import PeriLean.FFTPDDO.Convergence
+import PeriLean.FFTPDDO.NUFFT

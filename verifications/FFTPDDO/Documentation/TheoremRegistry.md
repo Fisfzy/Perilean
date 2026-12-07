@@ -56,7 +56,11 @@
 | V03 | `Convergence` | 离散 Gronwall 不等式与有限时间指数上界 | `discrete_gronwall_sup`, `discrete_gronwall_sup_exp` | 已证明 |
 | V04 | `Convergence` | 显式前向欧拉时间推进 `(δ, Δx)` 误差界与加密收敛（直接 PDDO / FFT-PDDO） | `explicitEuler_stable_of_pdNorm`, `explicitEuler_error_le`, `explicitEuler_error_rate`, `explicitEuler_fft_error_rate`, `explicitEuler_fft_converges` | 已证明 |
 | V05 | `Convergence` | 隐式 `θ`-格式时间推进 `(δ, Δx)` 误差界与加密收敛（直接 PDDO / FFT-PDDO） | `thetaMethod_error_le`, `thetaMethod_error_rate`, `thetaMethod_fft_error_rate`, `thetaMethod_fft_converges` | 已证明 |
-| E01 | 后续 | 非均匀粒子云 NUFFT 误差界 | `nufft_pddo_error_bound` | 后续 |
+| E01 | `NUFFT` | 非均匀粒子云 NUFFT-PDDO 一阶误差界与零半径精确性 | `nufft_pddo_error_bound`, `nufft_pddo_exact_of_zero_radius` | 已证明 |
+| N01 | `NUFFT` | NUFFT 管线等效粒子核与 `ZMod n` 精确 FFT 表达 | `nufftCorr_eq_effectiveKernel`, `nufftCorr_fft_eq` | 已证明 |
+| N02 | `NUFFT` | 近似形状矩阵与矩向量摄动误差恒等式及上界 | `perturbed_pddo_error_identity`, `perturbed_pddo_error_bound` | 已证明 |
+| N03 | `NUFFT` | 线性精确插值下 NUFFT-PDDO 二阶 `O((hS + hT)²)` 误差界 | `effectiveKernel_quadratic_error`, `nufft_pddo_quadratic_error_bound` | 已证明 |
+| N04 | `NUFFT` | NUFFT 形状矩阵强制性保持下界 | `nufft_shapeMatrix_coercive`, `nufft_shapeMatrix_coercive_of_lipschitz` | 已证明 |
 | E02 | 后续 | 连续 horizon Bochner 积分与 `δ → 0` 收敛 | `continuum_pddo_delta_convergence` | 后续 |
 | M01 | `TensorFFT` | 有限交换群 DFT 配对反演与圆周卷积定理 | `idftG_dftG`, `dftG_idftG`, `dftG_convG` | 已证明 |
 | M02 | `TensorFFT` | 张量积 DFT/IDFT 行列可分离分解 | `prodPairing_dftG`, `prodPairing_idftG`, `dft2_swap_order` | 已证明 |
