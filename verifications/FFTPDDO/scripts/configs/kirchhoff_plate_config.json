@@ -1,0 +1,78 @@
+{
+  "description": "Configuration backup for Example (2): 2D Kirchhoff-Love holed plate static bending and explicit free vibration verification using chi-masked 2D FFT-PDDO, validating Lean theorems in PeriLean/FFTPDDO/HighOrderCFL.lean and PeriLean/FFTPDDO/PDE.lean.",
+  "lean_theorems_verified": [
+    "fourthOrder_cfl_iff",
+    "leapfrog_charPoly_roots_norm_one",
+    "plateBiharmonic_cfl_of_pdNorms",
+    "fourthOrder_cfl_delta_sq_scaling",
+    "leapfrog_discreteEnergy_step",
+    "leapfrog_discreteEnergy_conserved",
+    "leapfrog_discreteEnergy_nonneg_of_cfl",
+    "leapfrog_velocity_bound_of_cfl",
+    "symm_quadForm_le_rowSum",
+    "leapfrog_cfl_of_rowSum",
+    "fft_pddo_pde_equivalence"
+  ],
+  "geometry": {
+    "domain": "2D square plate [0, 1]^2 with central circular hole (x - 0.5)^2 + (y - 0.5)^2 < r0^2",
+    "hole_center": [0.5, 0.5],
+    "hole_radius": 0.2
+  },
+  "material": {
+    "flexural_rigidity_D": 1.0,
+    "areal_density_rho_h": 1.0,
+    "kappa": 1.0
+  },
+  "kernel": {
+    "name": "gaussian",
+    "formula": "exp(-4 * (||xi|| / delta)^2) for ||xi|| <= delta else 0"
+  },
+  "part_a_static_bending": {
+    "direct_4th_order_collocation": {
+      "order": 4,
+      "num_basis_functions": 15,
+      "num_unique_fft_kernels": 45,
+      "delta_factor": 5.01,
+      "equivalence_grid": 25,
+      "manufactured_solution": "sin(pi*x)^2 * sin(pi*y)^2",
+      "degree4_poly_solution": "x^4 - 2*x^2*y^2 + y^4 + 0.5*x^3*y - 0.3*x*y^2 + 0.2",
+      "bc_type": "clamped (w on outer/hole boundary ring B0, normal slope dw/dn on adjacent ring B1)"
+    },
+    "mixed_navier_simply_supported": {
+      "order": 2,
+      "num_basis_functions": 6,
+      "num_unique_fft_kernels": 15,
+      "delta_factor": 2.51,
+      "equivalence_grid": 25,
+      "convergence_grids": [21, 29, 37, 45],
+      "uniform_load_grid": 45,
+      "uniform_load_q0": 1.0,
+      "manufactured_solution": "sin(pi*x) * sin(pi*y)",
+      "pde": "-Delta M = q (M = M_bc on B0), -Delta w = M / D (w = w_bc on B0)"
+    }
+  },
+  "part_b_2d_fourth_order_cfl": {
+    "order": 4,
+    "operator": "2D tensor-product 4th-order PDDO biharmonic Delta^2 = D_40 + 2 D_22 + D_04",
+    "delta_factor": 4.01,
+    "periodic_grids": [16, 24, 32, 48, 64]
+  },
+  "part_c_explicit_vibration": {
+    "grid": 25,
+    "order": 2,
+    "num_basis_functions": 6,
+    "delta_factor": 2.51,
+    "operator": "symmetric PSD variational bending stiffness L = D_Delta^T D_Delta on clamped-collar free DOFs",
+    "n_steps": 2000,
+    "n_steps_unstable": 120,
+    "cfl_factor_rowsum": 0.9,
+    "cfl_factor_near_crit": 0.95,
+    "cfl_factor_unstable": 1.05,
+    "initial_deflection": "sin(pi*x)^2 * sin(pi*y)^2 * (r^2 - r0^2)^2 on free DOFs"
+  },
+  "outputs": {
+    "results_json": "scripts/results/kirchhoff_plate_results.json",
+    "figure_png": "scripts/results/kirchhoff_plate.png",
+    "figure_pdf": "scripts/results/kirchhoff_plate.pdf"
+  }
+}
