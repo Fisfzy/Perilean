@@ -51,6 +51,11 @@
 | P04 | `PDE` | 显式 1 步前向欧拉时间推进全轨迹一致 | `explicitEulerTraj_fft_eq_direct` | 已证明 |
 | P05 | `PDE` | 显式 2 步中心差分时间推进全轨迹一致 | `centralDiffTraj_fft_eq_direct` | 已证明 |
 | P06 | `PDE` | 隐式 `θ`-格式单步方程等价 | `thetaStep_fft_iff_direct` | 已证明 |
+| V01 | `Convergence` | 多项式重构与 horizon Taylor 余项推出局部相容性及 `O(δ^{N-p})` / `O(Δx^{N-p})` 阶 | `pddoOperator_consistency`, `pddoOperator_consistency_horizon`, `pddoOperator_consistency_rate`, `pddoOperator_consistency_grid_rate` | 已证明 |
+| V02 | `Convergence` | 定常 BVP 相容性 + 稳定性推出 `(δ, Δx)` 误差界与加密收敛（直接 PDDO / FFT-PDDO） | `stationaryBVP_error_le`, `stationaryBVP_error_rate`, `stationaryBVP_converges`, `stationaryBVP_fft_error_rate`, `stationaryBVP_fft_converges` | 已证明 |
+| V03 | `Convergence` | 离散 Gronwall 不等式与有限时间指数上界 | `discrete_gronwall_sup`, `discrete_gronwall_sup_exp` | 已证明 |
+| V04 | `Convergence` | 显式前向欧拉时间推进 `(δ, Δx)` 误差界与加密收敛（直接 PDDO / FFT-PDDO） | `explicitEuler_stable_of_pdNorm`, `explicitEuler_error_le`, `explicitEuler_error_rate`, `explicitEuler_fft_error_rate`, `explicitEuler_fft_converges` | 已证明 |
+| V05 | `Convergence` | 隐式 `θ`-格式时间推进 `(δ, Δx)` 误差界与加密收敛（直接 PDDO / FFT-PDDO） | `thetaMethod_error_le`, `thetaMethod_error_rate`, `thetaMethod_fft_error_rate`, `thetaMethod_fft_converges` | 已证明 |
 | E01 | `NUFFT` | 非均匀粒子云 NUFFT-PDDO 一阶误差界与零半径精确性 | `nufft_pddo_error_bound`, `nufft_pddo_exact_of_zero_radius` | 已证明 |
 | N01 | `NUFFT` | NUFFT 管线等效粒子核与 `ZMod n` 精确 FFT 表达 | `nufftCorr_eq_effectiveKernel`, `nufftCorr_fft_eq` | 已证明 |
 | N02 | `NUFFT` | 近似形状矩阵与矩向量摄动误差恒等式及上界 | `perturbed_pddo_error_identity`, `perturbed_pddo_error_bound` | 已证明 |

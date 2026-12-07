@@ -144,6 +144,27 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.sequential_damagedSystem_shapeMatrix_eq
 #print axioms PeriLean.FFTPDDO.sequential_woodbury_inv_eq_single_shot
 #print axioms PeriLean.FFTPDDO.accumulated_brokenBondEnergy_union_le
+-- Consistency + Stability => Convergence
+#print axioms PeriLean.FFTPDDO.pddoOperator_consistency
+#print axioms PeriLean.FFTPDDO.pddoOperator_consistency_horizon
+#print axioms PeriLean.FFTPDDO.pddoOperator_consistency_rate
+#print axioms PeriLean.FFTPDDO.pddoOperator_consistency_grid_rate
+#print axioms PeriLean.FFTPDDO.stationaryBVP_error_le
+#print axioms PeriLean.FFTPDDO.stationaryBVP_error_rate
+#print axioms PeriLean.FFTPDDO.stationaryBVP_converges
+#print axioms PeriLean.FFTPDDO.stationaryBVP_fft_error_rate
+#print axioms PeriLean.FFTPDDO.stationaryBVP_fft_converges
+#print axioms PeriLean.FFTPDDO.discrete_gronwall_sup
+#print axioms PeriLean.FFTPDDO.discrete_gronwall_sup_exp
+#print axioms PeriLean.FFTPDDO.explicitEuler_stable_of_pdNorm
+#print axioms PeriLean.FFTPDDO.explicitEuler_error_le
+#print axioms PeriLean.FFTPDDO.explicitEuler_error_rate
+#print axioms PeriLean.FFTPDDO.explicitEuler_fft_error_rate
+#print axioms PeriLean.FFTPDDO.explicitEuler_fft_converges
+#print axioms PeriLean.FFTPDDO.thetaMethod_error_le
+#print axioms PeriLean.FFTPDDO.thetaMethod_error_rate
+#print axioms PeriLean.FFTPDDO.thetaMethod_fft_error_rate
+#print axioms PeriLean.FFTPDDO.thetaMethod_fft_converges
 
 -- Non-Uniform FFT-PDDO (NUFFT) Error Bounds
 #print axioms PeriLean.FFTPDDO.nufftCorr_eq_effectiveKernel
