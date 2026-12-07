@@ -49,6 +49,23 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.fourierSymbol_im_eq_zero_of_even
 #print axioms PeriLean.FFTPDDO.fourierSymbol_re_eq_zero_of_odd
 
+-- Explicit δ Truncation Error (1D & Multi-Dimensional Multi-Index)
+#print axioms PeriLean.FFTPDDO.norm_exp_I_mul_sub_taylor_le
+#print axioms PeriLean.FFTPDDO.fourierSymbol_truncation_error_le
+#print axioms PeriLean.FFTPDDO.fourierSymbol_truncation_error_horizon_le
+#print axioms PeriLean.FFTPDDO.fourierSymbol_truncation_error_delta_le
+#print axioms PeriLean.FFTPDDO.fourierSymbol_scaled1D_eq
+#print axioms PeriLean.FFTPDDO.fourierSymbol_scaled1D_truncation_error_le
+#print axioms PeriLean.FFTPDDO.pddoOperatorCMD_planeWaveMD
+#print axioms PeriLean.FFTPDDO.fourierSymbolMD_norm_le
+#print axioms PeriLean.FFTPDDO.fourierSymbolMD_conj_neg
+#print axioms PeriLean.FFTPDDO.fourierSymbolMD_general_truncation_error_le
+#print axioms PeriLean.FFTPDDO.fourierSymbolMD_truncation_error_le
+#print axioms PeriLean.FFTPDDO.fourierSymbolMD_truncation_error_euclid_le
+#print axioms PeriLean.FFTPDDO.fourierSymbolMD_truncation_error_delta_le
+#print axioms PeriLean.FFTPDDO.fourierSymbolMD_scaledMD_eq
+#print axioms PeriLean.FFTPDDO.fourierSymbolMD_scaledMD_truncation_error_le
+
 -- Stability & Conditioning
 #print axioms PeriLean.FFTPDDO.pddoOperator_abs_le
 #print axioms PeriLean.FFTPDDO.centralDifference_cfl_iff
