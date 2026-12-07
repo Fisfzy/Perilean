@@ -53,3 +53,9 @@
 | P06 | `PDE` | 隐式 `θ`-格式单步方程等价 | `thetaStep_fft_iff_direct` | 已证明 |
 | E01 | 后续 | 非均匀粒子云 NUFFT 误差界 | `nufft_pddo_error_bound` | 后续 |
 | E02 | 后续 | 连续 horizon Bochner 积分与 `δ → 0` 收敛 | `continuum_pddo_delta_convergence` | 后续 |
+| M01 | `TensorFFT` | 有限交换群 DFT 配对反演与圆周卷积定理 | `idftG_dftG`, `dftG_idftG`, `dftG_convG` | 已证明 |
+| M02 | `TensorFFT` | 张量积 DFT/IDFT 行列可分离分解 | `prodPairing_dftG`, `prodPairing_idftG`, `dft2_swap_order` | 已证明 |
+| M03 | `TensorFFT` | 二维 `ZMod nx × ZMod ny` FFT-PDDO 零误差等价（矩向量、形状矩阵与算子） | `fft2_momentVector_eq`, `fft2_shapeMatrix_eq`, `fft2_pddo_exact_equivalence` | 已证明 |
+| M04 | `TensorFFT` | 三维 `ZMod nx × ZMod ny × ZMod nz` FFT-PDDO 零误差等价（矩向量、形状矩阵与算子） | `fft3_momentVector_eq`, `fft3_shapeMatrix_eq`, `fft3_pddo_exact_equivalence` | 已证明 |
+| M05 | `TensorFFT` | 多元单项式基形状矩阵核的多重指标加法归约 | `multiMonomial_shapeKernel_eq_add`, `multiMonomial_shapeMatrix_eq_conv` | 已证明 |
+| M06 | `TensorFFT` | 二维/三维线性 PDE 空间算子、定常边值问题与显/隐式时间推进等价 | `linearPDE2_fft_eq_direct`, `linearPDE3_fft_eq_direct`, `gridStationaryPDE_fft_iff_direct`, `gridExplicitEulerTraj_fft_eq_direct`, `gridCentralDiffTraj_fft_eq_direct`, `gridThetaStep_fft_iff_direct` | 已证明 |
