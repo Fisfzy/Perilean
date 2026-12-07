@@ -92,3 +92,39 @@ axiom dependencies of the FFT-PDDO core theorems.
 #print axioms PeriLean.FFTPDDO.gridExplicitEulerTraj_fft_eq_direct
 #print axioms PeriLean.FFTPDDO.gridCentralDiffTraj_fft_eq_direct
 #print axioms PeriLean.FFTPDDO.gridThetaStep_fft_iff_direct
+
+-- Fourth-Order (Beam / Plate) CFL Conditions
+#print axioms PeriLean.FFTPDDO.fourthOrder_cfl_iff
+#print axioms PeriLean.FFTPDDO.leapfrog_charPoly_roots_norm_one
+#print axioms PeriLean.FFTPDDO.fourthOrder_cfl_of_pdNorm
+#print axioms PeriLean.FFTPDDO.plateBiharmonic_cfl_of_pdNorms
+#print axioms PeriLean.FFTPDDO.fourthOrder_cfl_delta_sq_scaling
+#print axioms PeriLean.FFTPDDO.leapfrog_discreteEnergy_conserved
+#print axioms PeriLean.FFTPDDO.leapfrog_discreteEnergy_nonneg_of_cfl
+#print axioms PeriLean.FFTPDDO.leapfrog_velocity_bound_of_cfl
+#print axioms PeriLean.FFTPDDO.symm_quadForm_le_rowSum
+#print axioms PeriLean.FFTPDDO.leapfrog_cfl_of_rowSum
+
+-- Shape-Matrix Conditioning Bounds Near Boundaries & Crack Tips
+#print axioms PeriLean.FFTPDDO.symm_psd_cauchy_schwarz
+#print axioms PeriLean.FFTPDDO.symm_psd_mulVec_sq_norm_le
+#print axioms PeriLean.FFTPDDO.shapeMatrix_trace_eq
+#print axioms PeriLean.FFTPDDO.shapeMatrix_quadForm_le_trace
+#print axioms PeriLean.FFTPDDO.damaged_shapeMatrix_coercivity_lower_bound
+#print axioms PeriLean.FFTPDDO.damaged_shapeMatrix_spectralBounds
+#print axioms PeriLean.FFTPDDO.truncated_shapeMatrix_coercivity_lower_bound
+#print axioms PeriLean.FFTPDDO.truncated_shapeMatrix_spectralBounds
+#print axioms PeriLean.FFTPDDO.inv_spectralBounds
+#print axioms PeriLean.FFTPDDO.linearSystem_relative_error_bound
+#print axioms PeriLean.FFTPDDO.linearSystem_relative_error_ratio_le
+#print axioms PeriLean.FFTPDDO.pddoOperator_moment_perturbation_bound
+
+-- Woodbury Perturbation Bounds for Accumulated Broken Bonds
+#print axioms PeriLean.FFTPDDO.inv_sub_inv_eq
+#print axioms PeriLean.FFTPDDO.woodbury_inv_perturbation_bound
+#print axioms PeriLean.FFTPDDO.woodbury_pddo_diff_bound
+#print axioms PeriLean.FFTPDDO.capacitance_weighted_coercivity
+#print axioms PeriLean.FFTPDDO.capacitance_injective_of_energy_lt
+#print axioms PeriLean.FFTPDDO.sequential_damagedSystem_shapeMatrix_eq
+#print axioms PeriLean.FFTPDDO.sequential_woodbury_inv_eq_single_shot
+#print axioms PeriLean.FFTPDDO.accumulated_brokenBondEnergy_union_le
