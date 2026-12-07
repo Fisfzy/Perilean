@@ -35,6 +35,10 @@
 | S04 | `Symbol` | 傅里叶符号一致模长上界 | `fourierSymbol_norm_le` | 已证明 |
 | S05 | `Symbol` | 偶对称 PD 函数对应纯实符号（无耗散） | `fourierSymbol_im_eq_zero_of_even` | 已证明 |
 | S06 | `Symbol` | 奇对称 PD 函数对应纯虚符号 | `fourierSymbol_re_eq_zero_of_odd` | 已证明 |
+| S07 | `SymbolTruncation` | 复指数纯虚自变量精确 Taylor 余项上界 `‖e^{it} - ∑_{r<n} (it)^r/r!‖ ≤ |t|^n/n!` | `norm_exp_I_mul_sub_taylor_le` | 已证明 |
+| S08 | `SymbolTruncation` | 1D 傅里叶符号显式 `O(δ^{N+1-p} |k|^{N+1})` 截断误差界与自相似尺度缩放定理 | `fourierSymbol_truncation_error_delta_le`, `fourierSymbol_scaled1D_truncation_error_le` | 已证明 |
+| S09 | `SymbolTruncation` | 多维平面波特征函数、一致谱界与 Hermitian 对称性 | `pddoOperatorCMD_planeWaveMD`, `fourierSymbolMD_norm_le`, `fourierSymbolMD_conj_neg` | 已证明 |
+| S10 | `SymbolTruncation` | 多维多指标基 `O(δ^{N+1-|α|} ‖k‖₂^{N+1})` 显式符号截断误差界与自相似缩放定理 | `fourierSymbolMD_truncation_error_delta_le`, `fourierSymbolMD_scaledMD_truncation_error_le` | 已证明 |
 | T01 | `Stability` | 离散 `ℓ^∞` 算子界 | `pddoOperator_abs_le` | 已证明 |
 | T02 | `Stability` | 中心差分 von Neumann CFL 充要条件 | `centralDifference_cfl_iff` | 已证明 |
 | T03 | `Stability` | 由 PD 函数 `ℓ¹` 范数给出的一致充分 CFL 上界 | `centralDifference_cfl_of_pdNorm` | 已证明 |
