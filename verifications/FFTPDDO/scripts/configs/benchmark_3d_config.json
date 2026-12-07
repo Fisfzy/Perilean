@@ -1,0 +1,68 @@
+{
+  "description": "Configuration backup for Example (4): 3D FFT-PDDO vs SciPy direct CSR benchmark and 3D complex-domain Poisson PDE verification, validating Lean 4 theorems in PeriLean/FFTPDDO/TensorFFT.lean and PeriLean/FFTPDDO/PDE.lean.",
+  "lean_theorems_verified": [
+    "dft3_eq_dftG",
+    "idft3_dft3",
+    "dft3_convG",
+    "fft3_momentVector_eq",
+    "fft3_shapeMatrix_eq",
+    "fft3_pddo_exact_equivalence",
+    "multiMonomial_shapeKernel_eq_add",
+    "multiMonomial_shapeMatrix_eq_conv",
+    "gridStationaryPDE_fft_iff_direct",
+    "linearPDE3_fft_eq_direct"
+  ],
+  "kernel": {
+    "name": "gaussian",
+    "formula": "exp(-4 * (||xi|| / delta)^2) for ||xi|| <= delta else 0",
+    "order": 2,
+    "num_basis_functions": 10,
+    "num_unique_fft_kernels": 35,
+    "full_shape_matrix_entries": 100
+  },
+  "part_a_3d_poisson_complex_domain": {
+    "domain": "3D Fichera corner [0, 1]^3 \\ (0.5, 1]^3 (non-convex re-entrant corner)",
+    "cutout_octant": [0.5, 0.5, 0.5],
+    "pde": "-Delta u(x,y,z) = 3 * pi^2 * sin(pi*x) * sin(pi*y) * sin(pi*z)",
+    "manufactured_solution": "sin(pi*x)*sin(pi*y)*sin(pi*z) + 0.3*(x^2 + y^2 - 2*z^2)",
+    "degree2_poly_solution": "x^2 - 2*x*y + 3*y*z - z^2 + 0.5*x - 0.2*y + 0.7",
+    "bc_type": "Dirichlet u = u_exact on outer faces and re-entrant cutout boundary (eliminated on interior DOFs)",
+    "delta_factor": 2.51,
+    "equivalence_grid": 17,
+    "convergence_grids": [13, 17, 21, 25, 33],
+    "gmres_rtol_equivalence": 1e-12,
+    "gmres_rtol_convergence": 1e-9,
+    "gmres_restart": 250,
+    "gmres_maxiter": 4
+  },
+  "part_b_horizon_sweep": {
+    "grid_n": 48,
+    "N": 110592,
+    "delta_over_dx_values": [2, 3, 4, 5, 6, 8, 10],
+    "delta_epsilon": 0.01,
+    "operator": "3D quadratic PDDO Laplacian Delta = D_200 + D_020 + D_002 (m = 10)",
+    "seed": 42,
+    "matvec_repeats": 5,
+    "fft_primary_workers": 1,
+    "fft_multithread_workers": -1,
+    "csr_rlimit_as_gb": 20.0
+  },
+  "part_c_grid_scaling": {
+    "delta_over_dx_values": [4, 8],
+    "grid_sizes": [16, 24, 32, 48, 64, 80, 96, 128],
+    "delta_epsilon": 0.01,
+    "explicit_steps": 100,
+    "seed": 7,
+    "matvec_repeats_small": 5,
+    "matvec_repeats_large": 3,
+    "large_grid_threshold": 64,
+    "fft_primary_workers": 1,
+    "fft_multithread_workers": -1,
+    "csr_rlimit_as_gb": 20.0
+  },
+  "outputs": {
+    "results_json": "scripts/results/benchmark_3d_results.json",
+    "figure_png": "scripts/results/benchmark_3d_fft_vs_csr.png",
+    "figure_pdf": "scripts/results/benchmark_3d_fft_vs_csr.pdf"
+  }
+}
