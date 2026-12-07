@@ -6,3 +6,6 @@ import PeriLean.FFTPDDO.Symbol
 import PeriLean.FFTPDDO.Stability
 import PeriLean.FFTPDDO.PDE
 import PeriLean.FFTPDDO.TensorFFT
+import PeriLean.FFTPDDO.HighOrderCFL
+import PeriLean.FFTPDDO.Conditioning
+import PeriLean.FFTPDDO.WoodburyPerturbation

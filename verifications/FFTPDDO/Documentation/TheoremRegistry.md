@@ -55,3 +55,12 @@
 | M04 | `TensorFFT` | 三维 `ZMod nx × ZMod ny × ZMod nz` FFT-PDDO 零误差等价（矩向量、形状矩阵与算子） | `fft3_momentVector_eq`, `fft3_shapeMatrix_eq`, `fft3_pddo_exact_equivalence` | 已证明 |
 | M05 | `TensorFFT` | 多元单项式基形状矩阵核的多重指标加法归约 | `multiMonomial_shapeKernel_eq_add`, `multiMonomial_shapeMatrix_eq_conv` | 已证明 |
 | M06 | `TensorFFT` | 二维/三维线性 PDE 空间算子、定常边值问题与显/隐式时间推进等价 | `linearPDE2_fft_eq_direct`, `linearPDE3_fft_eq_direct`, `gridStationaryPDE_fft_iff_direct`, `gridExplicitEulerTraj_fft_eq_direct`, `gridCentralDiffTraj_fft_eq_direct`, `gridThetaStep_fft_iff_direct` | 已证明 |
+| H01 | `HighOrderCFL` | 四阶梁/板蛙跳格式 von Neumann CFL 充要条件与单位圆特征根 | `fourthOrder_cfl_iff`, `leapfrog_charPoly_roots_norm_one` | 已证明 |
+| H02 | `HighOrderCFL` | 一维梁与二维 Kirchhoff-Love 板 PD 函数 `ℓ¹`-范数充分 CFL 界与 `Δt = O(δ²)` 标度律 | `fourthOrder_cfl_of_pdNorm`, `plateBiharmonic_cfl_of_pdNorms`, `fourthOrder_cfl_delta_sq_scaling` | 已证明 |
+| H03 | `HighOrderCFL` | 任意对称半正定算子蛙跳离散能量守恒、CFL 非负性、速度一致有界性与 Gershgorin 行和充分条件 | `leapfrog_discreteEnergy_conserved`, `leapfrog_discreteEnergy_nonneg_of_cfl`, `leapfrog_velocity_bound_of_cfl`, `leapfrog_cfl_of_rowSum` | 已证明 |
+| K01 | `Conditioning` | 对称半正定矩阵广义 Cauchy-Schwarz、算子 `ℓ²`-范数界与形状矩阵迹上界 | `symm_psd_cauchy_schwarz`, `symm_psd_mulVec_sq_norm_le`, `shapeMatrix_quadForm_le_trace` | 已证明 |
+| K02 | `Conditioning` | 裂尖断键与边界截断下形状矩阵 Weyl 型强制性下界与条件数上界 `κ ≤ Λ / (λ - β)` | `damaged_shapeMatrix_spectralBounds`, `truncated_shapeMatrix_spectralBounds` | 已证明 |
+| K03 | `Conditioning` | 逆矩阵谱界、线性方程相对误差放大界与 PDDO 矩向量扰动灵敏度界 | `inv_spectralBounds`, `linearSystem_relative_error_ratio_le`, `pddoOperator_moment_perturbation_bound` | 已证明 |
+| U01 | `WoodburyPerturbation` | 累积断键 Woodbury 逆矩阵扰动界 `‖A_dmg⁻¹ - A⁻¹‖₂ ≤ β / (λ (λ - β))` 与导数扰动界 | `woodbury_inv_perturbation_bound`, `woodbury_pddo_diff_bound` | 已证明 |
+| U02 | `WoodburyPerturbation` | 断键电容矩阵加权强制性与 `β < λ` 下的非奇异性保证 | `capacitance_weighted_coercivity`, `capacitance_injective_of_energy_lt` | 已证明 |
+| U03 | `WoodburyPerturbation` | 分批累积断键与一次性断键 Woodbury 逆证书精确等价及断键能量次可加性 | `sequential_woodbury_inv_eq_single_shot`, `accumulated_brokenBondEnergy_union_le` | 已证明 |
