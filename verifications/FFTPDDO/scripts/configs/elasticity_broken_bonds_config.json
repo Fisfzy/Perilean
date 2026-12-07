@@ -1,0 +1,103 @@
+{
+  "description": "Configuration backup for Example (3): 2D linear elasticity (Navier-Cauchy, plane stress) with evolving broken bonds using chi-masked 2D FFT-PDDO and incremental Sherman-Morrison-Woodbury inverse updates with condition-number refactorization threshold, validating Lean theorems in PeriLean/FFTPDDO/BrokenBonds.lean, WoodburyPerturbation.lean, Conditioning.lean, and PDE.lean.",
+  "lean_theorems_verified": [
+    "damaged_shapeMatrix_eq_sub",
+    "damaged_momentVector_eq_sub",
+    "woodbury_right_inv",
+    "woodbury_left_inv",
+    "sherman_morrison_right_inv",
+    "damagedShapeMatrixCertificate",
+    "inv_sub_inv_eq",
+    "woodbury_inv_perturbation_bound",
+    "woodbury_pddo_diff_bound",
+    "capacitance_weighted_coercivity",
+    "capacitance_injective_of_energy_lt",
+    "sequential_woodbury_inv_eq_single_shot",
+    "accumulated_brokenBondEnergy_union_le",
+    "shapeMatrix_trace_eq",
+    "shapeMatrix_quadForm_le_trace",
+    "damaged_shapeMatrix_coercivity_lower_bound",
+    "damaged_shapeMatrix_spectralBounds",
+    "fft_pddo_pde_equivalence"
+  ],
+  "kernel": {
+    "name": "gaussian",
+    "formula": "exp(-4 * (||xi|| / delta)^2) for ||xi|| <= delta else 0",
+    "order": 2,
+    "num_basis_functions": 6,
+    "num_unique_fft_kernels": 15
+  },
+  "part_a_holed_plate_tension": {
+    "domain": "2D square plate [-0.5, 0.5]^2 with central circular hole r < r0",
+    "hole_center": [0.0, 0.0],
+    "hole_radius": 0.15,
+    "material": {
+      "model": "plane_stress",
+      "E": 1.0,
+      "nu": 0.3
+    },
+    "equivalence_grid": 31,
+    "fine_grid": 51,
+    "delta_factor": 2.51,
+    "damaged_onset_delta_factor": 2.51,
+    "damaged_onset_num_bonds_to_break": 24,
+    "applied_strain_eps0": 1.0,
+    "howland_reference_Kt_gross": 3.36,
+    "gmres_rtol": 1e-12,
+    "gmres_atol": 1e-13
+  },
+  "part_b_precracked_quasistatic": {
+    "domain": "2D unit square [0, 1]^2 with initial single-edge horizontal crack y=0.5, x in [0, 0.25]",
+    "initial_crack_length": 0.25,
+    "crack_y": 0.5,
+    "material": {
+      "model": "plane_stress",
+      "E": 1.0,
+      "nu": 0.3
+    },
+    "grid": 41,
+    "equivalence_grid": 25,
+    "delta_factor": 3.01,
+    "hourglass_coeff": 0.08,
+    "n_growth_stages": 14,
+    "v_app_start": 0.012,
+    "v_app_end": 0.026,
+    "s_crit": 0.016,
+    "no_fail_grip_margin": 0.18,
+    "max_new_bonds_per_stage": 160,
+    "kappa_refac_threshold": 400.0,
+    "kappa_stability_cap": 2500.0,
+    "cg_rtol": 1e-11
+  },
+  "part_c_kalthoff_winkler": {
+    "domain": "2D maraging steel plate [0, 0.20] x [0, 0.10] m with two vertical pre-notches at x=0.075, 0.125 m, y in [0.05, 0.10] m",
+    "Lx": 0.2,
+    "Ly": 0.1,
+    "notch_x": [0.075, 0.125],
+    "notch_length": 0.05,
+    "material": {
+      "name": "18Ni1900_maraging_steel",
+      "model": "plane_stress",
+      "E": 191e9,
+      "nu": 0.3,
+      "rho": 8000.0
+    },
+    "nx": 101,
+    "ny": 51,
+    "delta_factor": 3.01,
+    "hourglass_coeff": 0.08,
+    "impact_velocity_v0": 16.5,
+    "cfl_factor": 0.2,
+    "n_steps": 480,
+    "bond_check_start_step": 80,
+    "bond_check_interval": 2,
+    "s_crit": 0.014,
+    "kappa_refac_threshold": 400.0,
+    "kappa_stability_cap": 2500.0
+  },
+  "outputs": {
+    "results_json": "scripts/results/elasticity_broken_bonds_results.json",
+    "figure_png": "scripts/results/elasticity_broken_bonds.png",
+    "figure_pdf": "scripts/results/elasticity_broken_bonds.pdf"
+  }
+}
