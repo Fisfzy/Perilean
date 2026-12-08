@@ -1,0 +1,102 @@
+{
+  "description": "Configuration backup for End-to-End Crack Propagation Cost Benchmark: full Kalthoff-Winkler dynamic fracture comparing FFT-PDDO + Woodbury, FFT-PDDO + Local A_i^{-1} Re-inversion, FFT-PDDO + Global A_i^{-1} Re-inversion, and Direct CSR PDDO + Local Row Update across horizon ratios and grid sizes.",
+  "related_prs": [
+    "https://github.com/Fisfzy/Perilean/pull/9",
+    "https://github.com/Fisfzy/Perilean/pull/10"
+  ],
+  "lean_theorems_referenced": [
+    "damaged_shapeMatrix_eq_sub",
+    "damaged_momentVector_eq_sub",
+    "woodbury_right_inv",
+    "woodbury_left_inv",
+    "sherman_morrison_right_inv",
+    "sequential_woodbury_inv_eq_single_shot",
+    "damaged_shapeMatrix_coercivity_lower_bound",
+    "fft_pddo_pde_equivalence"
+  ],
+  "kernel": {
+    "name": "gaussian",
+    "formula": "exp(-4 * (||xi|| / delta)^2) for ||xi|| <= delta else 0",
+    "order": 2,
+    "num_basis_functions": 6,
+    "num_unique_fft_kernels": 15
+  },
+  "material": {
+    "name": "18Ni1900_maraging_steel",
+    "model": "plane_stress",
+    "E": 191e9,
+    "nu": 0.3,
+    "rho": 8000.0
+  },
+  "geometry": {
+    "Lx": 0.2,
+    "Ly": 0.1,
+    "notch_x": [0.075, 0.125],
+    "notch_length": 0.05
+  },
+  "part_a_pr9_baseline": {
+    "description": "Exact PR #9 Part C Kalthoff-Winkler parameters (101x51, delta/dx=3.01, 480 steps) comparing all 4 schemes end-to-end with exact trajectory equivalence verification.",
+    "nx": 101,
+    "ny": 51,
+    "delta_factor": 3.01,
+    "hourglass_coeff": 0.08,
+    "impact_velocity_v0": 16.5,
+    "cfl_factor": 0.2,
+    "n_steps": 480,
+    "bond_check_start_step": 80,
+    "bond_check_interval": 2,
+    "s_crit": 0.014,
+    "kappa_refac_threshold": 400.0,
+    "kappa_stability_cap": 2500.0,
+    "fft_primary_workers": 1,
+    "fft_multithread_workers": -1
+  },
+  "part_b_horizon_sweep": {
+    "description": "End-to-end Kalthoff-Winkler horizon sweep on 101x51 (N=5,151) across delta/dx in {3.01, 4.01, 5.01, 6.01, 8.01, 10.01} to pinpoint the 2D end-to-end crossover between FFT-PDDO and Direct CSR PDDO.",
+    "nx": 101,
+    "ny": 51,
+    "delta_factors": [3.01, 4.01, 5.01, 6.01, 8.01, 10.01],
+    "hourglass_coeff": 0.08,
+    "impact_velocity_v0": 16.5,
+    "cfl_factor": 0.2,
+    "n_steps": 240,
+    "bond_check_start_step": 60,
+    "bond_check_interval": 2,
+    "s_crit": 0.012,
+    "kappa_refac_threshold": 400.0,
+    "kappa_stability_cap": 2500.0,
+    "fft_primary_workers": 1
+  },
+  "part_c_grid_scaling": {
+    "description": "End-to-end Kalthoff-Winkler grid-size scaling at delta/dx=3.01 and delta/dx=8.01 across 4 grid resolutions (N=1,326 to 20,301).",
+    "grids": [
+      [51, 26],
+      [101, 51],
+      [151, 76],
+      [201, 101]
+    ],
+    "delta_factors": [3.01, 8.01],
+    "hourglass_coeff": 0.08,
+    "impact_velocity_v0": 16.5,
+    "cfl_factor": 0.2,
+    "n_steps": 160,
+    "bond_check_start_step": 40,
+    "bond_check_interval": 2,
+    "s_crit": 0.012,
+    "kappa_refac_threshold": 400.0,
+    "kappa_stability_cap": 2500.0,
+    "fft_primary_workers": 1
+  },
+  "part_d_woodbury_micro": {
+    "description": "Micro-benchmark of rank-k Woodbury / Sherman-Morrison vs direct np.linalg.inv across polynomial basis sizes m in {6, 10, 15, 20} (2D/3D orders 2-3) and rank k in {1, 2, 4}.",
+    "basis_sizes": [6, 10, 15, 20],
+    "ranks": [1, 2, 4],
+    "repeats": 2000,
+    "seed": 42
+  },
+  "outputs": {
+    "results_json": "scripts/results/crack_propagation_e2e_results.json",
+    "figure_png": "scripts/results/crack_propagation_e2e.png",
+    "figure_pdf": "scripts/results/crack_propagation_e2e.pdf"
+  }
+}
