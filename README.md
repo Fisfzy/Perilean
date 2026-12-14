@@ -70,7 +70,7 @@ audit_pkg() {
   local out
   out="$(cd "$dir" && lake env lean "$file")"
   printf '%s\n' "$out"
-  if printf '%s\n' "$out" | grep -q 'sorryAx'; then
+  if [[ "$out" == *sorryAx* ]]; then
     echo "ERROR: sorryAx detected in $dir/$file" >&2
     return 1
   fi
