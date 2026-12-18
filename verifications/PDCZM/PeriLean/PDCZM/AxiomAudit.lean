@@ -34,7 +34,11 @@ axiom dependencies of the CUF-LW interlayer PD-CZM core theorems.
 #print axioms PeriLean.PDCZM.T2_closed_branch_KKT
 #print axioms PeriLean.PDCZM.T2_detached_branch_KKT
 #print axioms PeriLean.PDCZM.T2_fixed_support_nonunique
-#print axioms PeriLean.PDCZM.T2_penalty_penetration_and_slope_jump
+#print axioms PeriLean.PDCZM.T2_fixed_support_F12_nonunique
+#print axioms PeriLean.PDCZM.penalty_proj_negative_decouples
+#print axioms PeriLean.PDCZM.T2_penaltyEnergyDiff_eq_intact
+#print axioms PeriLean.PDCZM.T2_penalty_no_zero_force_penetration
+#print axioms PeriLean.PDCZM.T2_penalty_closed_loop_work
 
 -- Task B1 & T3: Irreversible History Evolution & Work-Energy Balance
 #print axioms PeriLean.PDCZM.bondOpeningSq_linear_segment
@@ -80,3 +84,20 @@ axiom dependencies of the CUF-LW interlayer PD-CZM core theorems.
 #print axioms PeriLean.PDCZM.C3_3_beta_one_ne_local_in_softening
 #print axioms PeriLean.PDCZM.C3_4_double_charging_fracture_energy
 #print axioms PeriLean.PDCZM.C3_5_subthreshold_neighbor_unloading
+
+-- 12-Item Rework Theorems & Counterexamples (Items 02, 05–11)
+#print axioms PeriLean.PDCZM.T0_unloading_distinction_from_Dh
+#print axioms PeriLean.PDCZM.T5_liveBondCount_values
+#print axioms PeriLean.PDCZM.varying_weight_energy_creation_counterexample
+#print axioms PeriLean.PDCZM.T6_step_dissipation_sum
+#print axioms PeriLean.PDCZM.T6_process_zone_necessity_counterexample
+#print axioms PeriLean.PDCZM.bondOpening_bracket
+#print axioms PeriLean.PDCZM.shrinking_horizon_intact_traction_bound
+#print axioms PeriLean.PDCZM.C1_field_not_second_order_counterexample
+#print axioms PeriLean.PDCZM.ellipse_euclidean_half_axes
+#print axioms PeriLean.PDCZM.T1_simultaneous_event_root
+#print axioms PeriLean.PDCZM.T1_peakTraction_deriv_and_opt
+#print axioms PeriLean.PDCZM.T1_mixed_BC_comparison
+#print axioms PeriLean.PDCZM.C2_T7_feasibility_counterexample
+#print axioms PeriLean.PDCZM.L_two_equilibrium_roots_at_F5
+#print axioms PeriLean.PDCZM.L_series_spring_stability

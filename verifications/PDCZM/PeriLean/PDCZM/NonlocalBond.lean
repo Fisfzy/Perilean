@@ -452,18 +452,107 @@ theorem T2_fixed_support_nonunique {F_j : ℝ} (hF : F_j < 1) :
       p_j - F_j - P₁ - R₁ = 0 ∧ p_j - F_j - P₂ - R₂ = 0 := by
   refine ⟨0, 1 - F_j, 1 - F_j, 0, le_rfl, by linarith, by linarith, by ring, by ring⟩
 
-/-- **Penalty Contact Spontaneous Penetration & Zero-Point Slope Jump (eq. A2-5)**:
-With `K_c = 2000`, `A_j = 1`, `g_i = 0.008`, `F_j = 0`:
-- Equilibrium occurs at negative gap `g_j = -1/2000 = -0.0005 < 0` (spontaneous penetration).
-- Left derivative at `g_j = 0` is `2000`, right derivative is `875` (`2000 ≠ 875`). -/
-noncomputable def T2_penaltyForce (g_j : ℝ) : ℝ :=
-  if g_j < 0 then 1 + 2000 * g_j else 1 + 875 * g_j
+/-- At `F_j = 1.2 > 1` under coincident fixed support `g_j = 0`, `P_j + R_j = 1 - F_j = -0.2`
+still admits infinitely many feasible decompositions with `P_j ≥ 0` (e.g. `(0, -0.2)` and
+`(0.5, -0.7)`), so `F_j > 1` under a fixed support does not imply detachment. -/
+theorem T2_fixed_support_F12_nonunique :
+    ∃ P₁ R₁ P₂ R₂ : ℝ,
+      0 ≤ P₁ ∧ 0 ≤ P₂ ∧ P₁ ≠ P₂ ∧
+      (1 : ℝ) - (6 / 5 : ℝ) - P₁ - R₁ = 0 ∧
+      (1 : ℝ) - (6 / 5 : ℝ) - P₂ - R₂ = 0 := by
+  refine ⟨0, -1 / 5, 1 / 2, -7 / 10, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-theorem T2_penalty_penetration_and_slope_jump :
-    T2_penaltyForce (-1 / 2000) = 0 ∧
-    (-1 / 2000 : ℝ) < 0 ∧
+/-- Positive-part projection matrix `J = diag(1_{g_k > 0})` for penalty contact (Item 01). -/
+noncomputable def penaltyProjJ (g : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  Matrix.diagonal fun k => if 0 < g k then 1 else 0
+
+/-- **Projected Cohesive Force & Tangent under Penalty Contact (Item 01)**:
+When `g_i > 0` and `g_j < 0`, `J = diag(1, 0)`, so the projected cohesive force `(Jᵀ f_+) 1 = 0`
+and the projected cohesive tangent `Jᵀ K_+ J` has zero cross-coupling entries `(0, 1)`, `(1, 0)`,
+and `(1, 1)` — no cohesive pull from node `i` leaks into the penetration side `g_j < 0`. -/
+theorem penalty_proj_negative_decouples (g_i : ℝ) {g_j : ℝ} (hj : g_j < 0)
+    (f : Fin 2 → ℝ) (K : Matrix (Fin 2) (Fin 2) ℝ) :
+    let J := penaltyProjJ ![g_i, g_j]
+    (J.transpose.mulVec f) 1 = 0 ∧
+    (J.transpose * K * J) 0 1 = 0 ∧
+    (J.transpose * K * J) 1 0 = 0 ∧
+    (J.transpose * K * J) 1 1 = 0 := by
+  intro J
+  have hj' : ¬ (0 : ℝ) < g_j := not_lt.mpr hj.le
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp [J, penaltyProjJ, Matrix.mulVec, dotProduct, Fin.sum_univ_two, hj']
+  · simp [J, penaltyProjJ, Matrix.mul_apply, Fin.sum_univ_two, hj']
+  · simp [J, penaltyProjJ, Matrix.mul_apply, Fin.sum_univ_two, hj']
+  · simp [J, penaltyProjJ, Matrix.mul_apply, Fin.sum_univ_two, hj']
+
+/-- **Exact Penalty-Contact Internal Energy Difference (Item 01)**:
+For `g_i = 0.008`, `y = g_j`, `K_n = 1000`, `K_c = 2000`, `A_j = 1`, `w_ii = w_jj = 1/2`,
+`w_ij = 1`, `β = 1/2`, the intact penalty-contact potential satisfies
+`E_tot(y) - E_tot(0) = 1000 (y⁻)² + y⁺ + 437.5 (y⁺)²`. -/
+noncomputable def T2_penaltyEnergyDiff (y : ℝ) : ℝ :=
+  1000 * (min y 0) ^ 2 + max y 0 + (875 / 2 : ℝ) * (max y 0) ^ 2
+
+theorem T2_penaltyEnergyDiff_eq_intact (y : ℝ) :
+    let g_i : ℝ := 8 / 1000
+    let E : ℝ → ℝ := fun z =>
+      (1 / 2 : ℝ) * (1 / 2) * 1000 * g_i ^ 2 +
+      (1 / 2 : ℝ) * (1 / 2) * 1000 * (max z 0) ^ 2 +
+      (1 / 2 : ℝ) * 1 * 1000 * bondOpeningSq (1 / 2) g_i (max z 0) +
+      (1 / 2 : ℝ) * 1 * 2000 * (min z 0) ^ 2
+    E y - E 0 = T2_penaltyEnergyDiff y := by
+  intro g_i E
+  dsimp only [E, T2_penaltyEnergyDiff]
+  unfold bondOpeningSq
+  have hmax0 : max (0 : ℝ) 0 = 0 := max_self 0
+  have hmin0 : min (0 : ℝ) 0 = 0 := min_self 0
+  rw [hmax0, hmin0]
+  ring
+
+/-- Potential-derived penalty-contact nodal force on the open branches `y < 0` and `y > 0`
+(Item 01): `2000 y` on `y < 0` (left limit `0`), `1 + 875 y` on `y > 0` (right limit `1`),
+with zero-point Clarke subdifferential `[0, 1]` N. -/
+noncomputable def T2_penaltyForce_neg (y : ℝ) : ℝ := 2000 * y
+noncomputable def T2_penaltyForce_pos (y : ℝ) : ℝ := 1 + 875 * y
+
+/-- **Withdrawal of Spontaneous Zero-Force Penetration & Subdifferential Equilibrium (Item 01)**:
+- On `y < 0`, `p_j(y) = 2000 y < 0`, so at `y = -0.0005` the force is `-1 ≠ 0` (not in equilibrium);
+- Left limit at `0⁻` is `0`, right limit at `0⁺` is `1`, so `0 ∈ [0, 1]`: `y = 0` is the unique
+  zero-force equilibrium;
+- Left slope is `2000` N/mm and right slope is `875` N/mm (`2000 ≠ 875`). -/
+theorem T2_penalty_no_zero_force_penetration :
+    T2_penaltyForce_neg (-1 / 2000) = -1 ∧
+    T2_penaltyForce_neg (-1 / 2000) ≠ 0 ∧
+    (∀ y < 0, T2_penaltyForce_neg y < 0) ∧
+    (∀ y > 0, 1 < T2_penaltyForce_pos y) ∧
+    T2_penaltyForce_neg 0 = 0 ∧
+    T2_penaltyForce_pos 0 = 1 ∧
+    (0 : ℝ) ∈ Set.Icc (T2_penaltyForce_neg 0) (T2_penaltyForce_pos 0) ∧
     (2000 : ℝ) ≠ 875 := by
-  unfold T2_penaltyForce
+  unfold T2_penaltyForce_neg T2_penaltyForce_pos
+  refine ⟨by norm_num, by norm_num, ?_, ?_, by norm_num, by norm_num, ?_, by norm_num⟩
+  · intro y hy; linarith
+  · intro y hy; linarith
+  · constructor <;> norm_num
+
+/-- **Closed-Loop Work Conservation vs. Buggy Negative-Side Coupling (Item 01)**:
+Around the intact closed loop `(0,0) → (0.008,0) → (0.008,-0.0005) → (0,-0.0005) → (0,0)`:
+- Potential-derived penalty force gives segment works `(0.028, +0.00025, -0.028, -0.00025)`
+  and exact net work `0`;
+- Retaining the erroneous `+125 g_i` cohesive term on `y < 0` gives segment 2 work `-0.00025`
+  and non-zero net work `-0.0005` N·mm (`+0.0005` N·mm on the reversed loop), violating
+  elastic work conservation. -/
+theorem T2_penalty_closed_loop_work :
+    let W1 : ℝ := (1 / 2 : ℝ) * 875 * (8 / 1000 : ℝ) ^ 2
+    let W2_corr : ℝ := (1 / 2 : ℝ) * 2000 * (-1 / 2000 : ℝ) ^ 2
+    let W3 : ℝ := -((1 / 2 : ℝ) * 875 * (8 / 1000 : ℝ) ^ 2)
+    let W4 : ℝ := -((1 / 2 : ℝ) * 2000 * (-1 / 2000 : ℝ) ^ 2)
+    let W2_buggy : ℝ := 125 * (8 / 1000 : ℝ) * (-1 / 2000 : ℝ) + W2_corr
+    W1 = 7 / 250 ∧
+    W2_corr = 1 / 4000 ∧
+    W1 + W2_corr + W3 + W4 = 0 ∧
+    W2_buggy = -1 / 4000 ∧
+    W1 + W2_buggy + W3 + W4 = -1 / 2000 ∧
+    -(W1 + W2_buggy + W3 + W4) = 1 / 2000 := by
   norm_num
 
 end PDCZM
