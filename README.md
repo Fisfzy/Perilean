@@ -9,6 +9,7 @@ PeriLean 是基于 Lean 4 和 Mathlib 的近场动力学形式化验证项目。
 - `verifications/SBPD`：独立的通用态型近场动力学 SBPD 核心验证包，直接依赖固定版本的 Mathlib。
 - `verifications/PDComposite`：独立的复合材料近场动力学扩展包，依赖 SBPD 核心接口，不依赖 BBPD 或 SolidMechanics。
 - `verifications/FFTPDDO`：独立的快速傅里叶变换近场动力学微分算子（FFT-PDDO）验证包，直接依赖固定版本的 Mathlib。
+- `verifications/PDCZM`：独立的 CUF-LW 层间近场动力学内聚区模型（PD-CZM）理论推导与形式化验证包，直接依赖固定版本的 Mathlib。
 
 ## 部署与编译环境配置清单
 
@@ -56,8 +57,8 @@ lean --version   # 应输出 Lean (version 4.36.0, ...)
 git clone https://github.com/Fisfzy/Perilean.git
 cd Perilean
 
-# 4. 依次拉取 Mathlib 预编译缓存并构建全部 5 个包（先 SBPD 后 PDComposite）
-for pkg in packages/SolidMechanics verifications/BBPD verifications/SBPD verifications/PDComposite verifications/FFTPDDO; do
+# 4. 依次拉取 Mathlib 预编译缓存并构建全部 6 个包（先 SBPD 后 PDComposite）
+for pkg in packages/SolidMechanics verifications/BBPD verifications/SBPD verifications/PDComposite verifications/FFTPDDO verifications/PDCZM; do
   echo "=== Building $pkg ==="
   (cd "$pkg" && lake exe cache get && lake build)
 done
@@ -80,6 +81,7 @@ audit_pkg verifications/BBPD        PeriLean/BBPD/AxiomAudit.lean
 audit_pkg verifications/SBPD        PeriLean/SBPD/AxiomAudit.lean
 audit_pkg verifications/PDComposite PDComposite/AxiomAudit.lean
 audit_pkg verifications/FFTPDDO     PeriLean/FFTPDDO/AxiomAudit.lean
+audit_pkg verifications/PDCZM       PeriLean/PDCZM/AxiomAudit.lean
 ```
 
 > 审计核对标准：上述输出应仅包含 Lean 标准公理 `[propext, Classical.choice, Quot.sound]`（以及不含任何 `sorryAx` 或自定义公理）。
@@ -146,3 +148,13 @@ lake env lean PeriLean/FFTPDDO/AxiomAudit.lean
 FFTPDDO 承载快速傅里叶变换近场动力学微分算子的核心正交性、截断族域指示函数卷积等价、一维 DFT/FFT 零误差等价、断键 Sherman-Morrison-Woodbury 低秩更新、傅里叶符号 Taylor 阶数一致性与稳定性条件数形式化模块。
 
 连续 Bochner 积分、球坐标标定积分、局部极限、时间积分稳定性和浮点求解器验证属于后续模块。
+
+## PDCZM 构建
+
+```powershell
+cd verifications/PDCZM
+lake build
+lake env lean PeriLean/PDCZM/AxiomAudit.lean
+```
+
+PDCZM 承载 CUF-LW 层间近场动力学内聚区模型（PD-CZM）的完整形式化证明与理论审查模块：双线性标量本构与 Clausius-Duhem 耗散恒等式、非局部键度量正定性与 A1 节点峰值超调/邻点预损伤、A2 共同刚体运动不变性与精确单侧接触 KKT、B1 线性段凸性端点峰值定理与能量平衡、B2 四表面自平衡力与一致算法切线方向导数、A3 跨界半权面积恒等式、B3 宏观断裂能归一化与局部极限、C2 总力参数不可辨识性与 T7 解析反演，以及 C3.1–C3.5 五项反例。包内同时附带完整推导报告与独立 T0–T7 Python 数值复核脚本（`scripts/verify_cuf_lw_pd_czm.py`）。
